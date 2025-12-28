@@ -11,7 +11,7 @@ import com.revrobotics.spark.SparkMax;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class motorSubsystem extends SubsystemBase {
+public class MotorSubsystem extends SubsystemBase {
 
   /** Creates a new motorSubsystem. */
   final TalonFX motor = new TalonFX(10);
@@ -19,8 +19,16 @@ public class motorSubsystem extends SubsystemBase {
   final SparkMax motor2 = new SparkMax(11, SparkMax.MotorType.kBrushless);
   public double motorvoltage;
 
-  public double getVoltage(int voltage) {
-    switch (voltage) {
+  public MotorSubsystem() {}
+
+
+  public void setVoltage(double voltage){
+    motor.setControl(m_request.withOutput(voltage));
+    motor2.setVoltage(voltage); 
+  }
+  
+  public double getVoltage(int mode) {
+    switch (mode) {
       case 0: return 0.0;
       case 1: return 6.0;
       case 2: return -6.0;
@@ -29,10 +37,7 @@ public class motorSubsystem extends SubsystemBase {
     }
   }
 
-  public motorSubsystem() {
-    motor.setControl(m_request.withOutput(motorvoltage));
-    motor2.setVoltage(motorvoltage); 
-  }
+  
   @Override
   public void periodic() {
     // This method will be called once per scheduler run

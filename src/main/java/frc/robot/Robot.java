@@ -82,15 +82,14 @@ public class Robot extends TimedRobot {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
-    if(m_Joy.getRawButton(1)){
-      m_robotContainer.m_motorSubsystem.getVoltage(1);
-    }
-    else if(m_Joy.getRawButton(2)){
-      m_robotContainer.m_motorSubsystem.getVoltage(2);
-    }
-    else{
-      m_robotContainer.m_motorSubsystem.getVoltage(0);
-    }
+      int mode = 0;
+      if (m_Joy.getRawButton(1)) mode = 1;
+      else if (m_Joy.getRawButton(2)) mode = 2;
+    
+      m_robotContainer.m_motorSubsystem.setVoltage(
+        m_robotContainer.m_motorSubsystem.getVoltage(mode)
+      );
+    
   }
 
   @Override
